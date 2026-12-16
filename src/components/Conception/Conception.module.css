@@ -112,7 +112,7 @@
 }
 
 .conception__desc-bottom__overlay {
-  z-index: 4;
+  z-index: 3;
   background: none;
   display: flex;
   flex-direction: row;
@@ -171,7 +171,7 @@
   border-radius: 999px;
   overflow: hidden;
   border: 8px solid var(--color-bg-main);
-  z-index: 3;
+  z-index: 4;
 }
 
 .conception__circle-img-wrap:hover .conception__circle-img {

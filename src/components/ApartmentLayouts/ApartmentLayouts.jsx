@@ -65,7 +65,7 @@ const ApartmentLayouts = () => {
         scaleFrom: 1.5,
         scaleTo: 1.85,
         price: '400 000 000',
-        discount: '-15%',
+        discount: '-14%',
         isHover: false,
         roomCount: [1]
       },
@@ -75,7 +75,7 @@ const ApartmentLayouts = () => {
         scaleFrom: 1.4,
         scaleTo: 1.65,
         price: '400 000 000',
-        discount: '-15%',
+        discount: '-14%',
         isHover: false,
         roomCount: [1]
       }
@@ -87,7 +87,7 @@ const ApartmentLayouts = () => {
         scaleFrom: 1.4,
         scaleTo: 1.65,
         price: '600 000 000',
-        discount: '-3%',
+        discount: '-14%',
         isHover: false,
         roomCount: [2]
       },
@@ -97,7 +97,7 @@ const ApartmentLayouts = () => {
         scaleFrom: 1.4,
         scaleTo: 1.65,
         price: '580 000 000',
-        discount: '-3%',
+        discount: '-14%',
         isHover: false,
         roomCount: [2]
       }
@@ -109,7 +109,7 @@ const ApartmentLayouts = () => {
         scaleFrom: 1.0,
         scaleTo: 1.15,
         price: '800 000 000',
-        discount: '-2%',
+        discount: '-14%',
         isHover: false,
         roomCount: [3]
       },
@@ -119,7 +119,7 @@ const ApartmentLayouts = () => {
         scaleFrom: 1,
         scaleTo: 1.4,
         price: '800 000 000',
-        discount: '-2%',
+        discount: '-14%',
         isHover: false,
         roomCount: [3]
       }
@@ -131,7 +131,7 @@ const ApartmentLayouts = () => {
         scaleFrom: 1,
         scaleTo: 1.1,
         price: '1 000 000 000',
-        discount: '-2%',
+        discount: '-14%',
         isHover: false,
         roomCount: [3,4,5]
       },
@@ -141,7 +141,7 @@ const ApartmentLayouts = () => {
         scaleFrom: 1.1,
         scaleTo: 1.25,
         price: '1 000 000 000',
-        discount: '-2%',
+        discount: '-14%',
         isHover: false,
         roomCount: [3,4,5]
       }

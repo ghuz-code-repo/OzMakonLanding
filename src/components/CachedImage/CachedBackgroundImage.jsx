@@ -22,7 +22,7 @@ const CachedBackgroundImage = ({
   const containerStyle = {
     ...style,
     position: style.position || 'relative',
-    backgroundImage: finalSrc ? `url("${finalSrc}")` : 'none',
+    backgroundImage: finalSrc ? `url("${finalSrc}")` : undefined,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
