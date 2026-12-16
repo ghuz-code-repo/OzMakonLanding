@@ -14,7 +14,7 @@ const Parks = () => {
       <div className={styles.topRow}>
         <div className={styles.mainImage}>
           <img
-            src={imgPath('pink.png')}
+            src={imgPath('pink.webp')}
             alt="Парк рядом с комплексом"
             className={styles.heroImage}
           />

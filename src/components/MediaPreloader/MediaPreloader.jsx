@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { getAllImagePaths } from '../../utils/completeMediaScanner';
+import React, { createContext, useContext, useState, useRef, useCallback } from 'react';
 
 const MediaPreloaderContext = createContext({
   imageCache: {},
@@ -17,12 +16,16 @@ export const useMediaPreloader = () => useContext(MediaPreloaderContext);
 
 export const MediaPreloaderProvider = ({ children }) => {
   const [imageCache, setImageCache] = useState({});
-  const [isLoading, setIsLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [isInitialLoadComplete, setIsInitialLoadComplete] = useState(false);
   const [state, setState] = useState({
     initial: { total: 0, loaded: 0 }
   });
+
+  const isLoading = !isInitialLoadComplete;
+
+  // Держим ссылки на загруженные картинки, чтобы браузер не выбросил их из памяти
+  const retainedImages = useRef([]);
 
   // Функция для загрузки одного изображения
   const loadImage = useCallback((path, url) => {
@@ -34,6 +37,7 @@ export const MediaPreloaderProvider = ({ children }) => {
         reject(path);
       };
       img.src = url;
+      retainedImages.current.push(img);
     });
   }, []);
 
@@ -90,34 +94,12 @@ export const MediaPreloaderProvider = ({ children }) => {
 
   // Функция для получения общего прогресса
   const getOverallProgress = useCallback(() => {
-    if (!imageCache) return 0;
-    const allImages = getAllImagePaths();
-    const totalImages = allImages.length;
-    if (totalImages === 0) return 0;
-    const loadedImages = Object.keys(imageCache).length;
-    return Math.round((loadedImages / totalImages) * 100);
-  }, [imageCache]);
-
-  // Начальная загрузка изображений
-  useEffect(() => {
-    const initializeLoading = async () => {
-      const allImages = getAllImagePaths();
-      console.log('Found images to preload:', allImages.length);
-      
-      if (allImages.length > 0) {
-        // Передаем массив объектов с path и url, а не только пути
-        const success = await loadImageGroup('Initial', allImages, true);
-        setIsLoading(!success);
-        setIsInitialLoadComplete(true);
-      } else {
-        console.warn('No images found to preload');
-        setIsLoading(false);
-        setIsInitialLoadComplete(true);
-      }
-    };
-
-    initializeLoading();
-  }, [loadImageGroup]);
+    const groups = Object.values(state);
+    const total = groups.reduce((sum, group) => sum + group.total, 0);
+    if (total === 0) return 0;
+    const loaded = groups.reduce((sum, group) => sum + group.loaded, 0);
+    return Math.round((loaded / total) * 100);
+  }, [state]);
 
   // Функция для получения кешированного изображения
   const getCachedImage = useCallback((path) => {

@@ -181,7 +181,7 @@ const ApartmentLayouts = () => {
                 <div
                   className={styles["apartment-layouts__image"]}
                   style={{
-                    backgroundImage: `linear-gradient(0deg,rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(255, 255, 255, 0) 100%), url(${imgPath('all.png')})`
+                    backgroundImage: `linear-gradient(0deg,rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(255, 255, 255, 0) 100%), url(${imgPath('all.webp')})`
                   }}
                 />
               </div>

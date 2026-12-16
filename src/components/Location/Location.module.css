@@ -64,7 +64,7 @@
   height: 100%;
 
   /* Задаем фон и фильтр именно здесь */
-  background-image: url('/img/Location/map.png');
+  background-image: url('/img/Location/map.webp');
   background-size: cover;
   background-position: center;
   /* filter: grayscale(100%); */

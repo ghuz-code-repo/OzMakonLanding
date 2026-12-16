@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useMemo, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useMediaPreloader } from '../../MediaPreloader/MediaPreloader';
-import { useImageRetention } from '../../../hooks/useImageRetention';
 import styles from './USPGridCarousel.module.css';
 import USPGridSlide1 from '../USPGridSlide1/USPGridSlide1';
 import USPGridSlide2 from '../USPGridSlide2/USPGridSlide2';
@@ -11,18 +10,7 @@ import USPGridSlide5 from '../USPGridSlide5/USPGridSlide5';
 const USPGridCarousel = () => {
   const sectionRef = useRef(null);
   const containerRef = useRef(null);
-  const { isLoading, imageCache } = useMediaPreloader();
-
-  // Собираем все пути к изображениям карусели
-  const carouselImages = useMemo(() => {
-    return Object.keys(imageCache).filter(path => 
-      path.includes('UniqueSellingPropositionsGrid5') || 
-      path.includes('USPGrid')
-    );
-  }, [imageCache]);
-
-  // Используем хук для удержания изображений в памяти
-  const imagesRef = useImageRetention(carouselImages);
+  const { isLoading } = useMediaPreloader();
 
   useEffect(() => {
     if (!isLoading && sectionRef.current) {

@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useMediaPreloader } from './MediaPreloader';
 import { generateMediaConfig } from '../../utils/mediaConfigGenerator';
-import { getAllImagePaths } from '../../utils/completeMediaScanner';
 import './MediaPreloader.css';
 
 
@@ -11,21 +10,8 @@ const MediaInitializer = ({ children }) => {
   const [showContent, setShowContent] = useState(false);
   const initializationStarted = useRef(false);
 
-  // Функция для преобразования путей в объекты с path и url
-  const convertPathsToObjects = (paths) => {
-    const allImages = getAllImagePaths();
-    const imageMap = Object.fromEntries(allImages.map(img => [img.path, img]));
-    
-    return paths.map(path => {
-      const imageObj = imageMap[path];
-      if (imageObj) {
-        return imageObj;
-      } else {
-        console.warn(`Image not found in preloader cache: ${path}`);
-        return { path, url: path }; // fallback
-      }
-    });
-  };
+  // Функция для преобразования URL в объекты для загрузчика
+  const convertPathsToObjects = (urls) => urls.map(url => ({ path: url, url }));
 
   useEffect(() => {
     // Предотвращаем повторную инициализацию
